@@ -1,136 +1,204 @@
-# ForecastNova — AI Demand Forecasting Platform
+# ForecastNova — AI-Powered Demand Forecasting Platform
 
-A full-stack AI-powered demand forecasting application with a FastAPI backend and React frontend.
+ForecastNova is an enterprise-grade AI demand forecasting platform designed to help organizations predict future demand, optimize inventory planning, analyze sales performance, and generate actionable business insights through advanced machine learning and real-time analytics.
+
+## Overview
+
+ForecastNova combines artificial intelligence, predictive analytics, and interactive business intelligence tools into a unified platform that enables organizations to make data-driven decisions with confidence.
+
+The platform supports dataset management, forecasting model training, advanced analytics, anomaly detection, reporting, role-based access control, and real-time monitoring capabilities.
 
 ---
 
+## Key Features
 
+### AI Forecasting Engine
 
-##  Backend Setup
+* Demand forecasting using Machine Learning models
+* Linear Regression and Prophet forecasting
+* Ensemble model support
+* Seasonal trend detection
+* Automated model retraining
+* Forecast comparison analysis
 
-### 1. Create & activate virtual environment
+### Real-Time Forecasting
+
+* Live forecast generation
+* Real-time sales monitoring
+* Auto-refresh forecasting dashboard
+* Dynamic performance tracking
+
+### Advanced Analytics
+
+* Region-wise forecasting analytics
+* Category-wise sales insights
+* Revenue prediction analysis
+* Inventory risk assessment
+* Business performance metrics
+
+### Dataset Management
+
+* CSV/XLSX dataset upload
+* Data validation and preprocessing
+* Missing value handling
+* Duplicate record detection
+* Dataset preview and management
+
+### AI Insights & Reporting
+
+* AI-generated business recommendations
+* Forecast comparison reports
+* Downloadable analytics summaries
+* PDF and Excel report exports
+
+### Role-Based Access Control
+
+* Super Admin
+* Analyst
+* Viewer
+
+Features and APIs are secured based on assigned user roles.
+
+### Monitoring & Auditing
+
+* API activity monitoring
+* User activity tracking
+* Forecast history management
+* System performance monitoring
+
+### Search & Filtering
+
+* Global search functionality
+* Advanced forecast filters
+* Dataset filters
+* Report filters
+* User management filters
+
+---
+
+## Technology Stack
+
+### Backend
+
+* FastAPI
+* Python
+* SQLAlchemy
+* MySQL
+* JWT Authentication
+* Pandas
+* Scikit-Learn
+* Prophet
+* OpenPyXL
+* ReportLab
+
+### Frontend
+
+* React 18
+* Tailwind CSS
+* Axios
+* Recharts
+* React Router
+* React Dropzone
+
+---
+
+## System Architecture
+
+Frontend (React)
+↓
+REST APIs (FastAPI)
+↓
+Business Logic Layer
+↓
+Machine Learning Engine
+↓
+MySQL Database
+
+---
+
+## Backend Setup
+
+### Create Virtual Environment
 
 ```bash
 cd backend
-python3 -m venv venv
-venv\Scripts\activate             # Windows
+python -m venv venv
+venv\Scripts\activate
 ```
 
-### 2. Install dependencies
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure MySQL
-
-Create a database:
+### Configure Database
 
 ```sql
 CREATE DATABASE demand_forecasting CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Copy `.env.example` to `.env` and update values:
+Create a `.env` file and configure database credentials.
+
+### Run Backend
 
 ```bash
-cp .env.example .env
+uvicorn main:app --reload
 ```
-
-
-### 4. Start the server
-
-```bash
-uvicorn main:app --reload 
-```
-
 
 ---
 
-##  Frontend Setup
+## Frontend Setup
 
-### 1. Install dependencies
+### Install Packages
 
 ```bash
 cd frontend
 npm install
 ```
 
-### 3. Start dev server
+### Run Frontend
 
 ```bash
 npm run dev
 ```
 
+---
 
-##  Features
+## Core Modules
 
-| Module | Description |
-|---|---|
-| **Authentication** | JWT-based register / login / protected routes |
-| **Dataset Upload** | CSV/XLSX upload with validation, deduplication, null handling |
-| **AI Forecasting** | Linear Regression + Prophet models with train/test split metrics |
-| **Dashboard** | Sales trends, accuracy, top products, recent forecasts |
-| **Reports** | Excel (openpyxl) and PDF (reportlab) export |
-| **Frontend** | Responsive React + Tailwind CSS, light green theme |
+| Module            | Description                                  |
+| ----------------- | -------------------------------------------- |
+| Authentication    | Secure JWT authentication and authorization  |
+| Dashboard         | Real-time forecasting and analytics overview |
+| Forecasting       | AI-powered prediction engine                 |
+| Analytics         | Business intelligence and sales insights     |
+| Anomaly Detection | Detection of unusual sales behavior          |
+| Monitoring        | User and API activity monitoring             |
+| Reports           | Exportable PDF and Excel reports             |
+| Administration    | User and role management                     |
 
 ---
 
-##  Tech Stack
+## Security Features
 
-**Backend:** FastAPI · MySQL · SQLAlchemy · JWT · Pandas · Scikit-learn · Prophet · OpenPyXL · ReportLab
-
-**Frontend:** React 18 · Tailwind CSS · Axios · Recharts · React Router · React Dropzone
-
----
-
-##  API Endpoints
-
-```
-POST   /api/auth/register          Register new user
-POST   /api/auth/login             Login → JWT token
-GET    /api/auth/me                Current user info
-
-GET    /api/datasets/              List datasets
-POST   /api/datasets/upload        Upload CSV/XLSX
-GET    /api/datasets/{id}          Get dataset
-GET    /api/datasets/{id}/preview  Preview first 10 rows
-DELETE /api/datasets/{id}          Delete dataset
-
-POST   /api/forecasts/             Create & run forecast
-GET    /api/forecasts/             List forecasts
-GET    /api/forecasts/{id}         Get forecast with results
-DELETE /api/forecasts/{id}         Delete forecast
-
-GET    /api/dashboard/stats        Dashboard analytics
-
-GET    /api/reports/{id}/excel     Download Excel report
-GET    /api/reports/{id}/pdf       Download PDF report
-```
+* JWT Authentication
+* Password Hashing (bcrypt)
+* Protected API Endpoints
+* Role-Based Authorization
+* Secure Session Management
+* CORS Protection
 
 ---
 
-##  Sample CSV Format
+## Future Enhancements
 
-Your dataset should have at minimum:
-
-| date | sales | product |
-|------|-------|---------|
-| 2024-01-01 | 1200 | ProductA |
-| 2024-01-02 | 980  | ProductB |
-
-The date and target (sales) columns are selected when creating a forecast.
+* Deep Learning Forecast Models
+* Multi-Tenant Architecture
+* Cloud Deployment Support
+* Real-Time Notification System
+* Automated Business Recommendations
+* AI Chat Assistant for Forecast Analysis
 
 ---
 
-##  Security
-
-- Passwords hashed with bcrypt
-- JWT tokens expire after 30 minutes (configurable)
-- All dataset/forecast endpoints require authentication
-- CORS restricted to localhost in development
-
----
-
-##  License
-
-MIT
